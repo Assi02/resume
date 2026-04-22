@@ -10,7 +10,7 @@ const rpcHandler = new RPCHandler(router, {
   plugins: [new BatchHandlerPlugin(), new RequestHeadersPlugin(), new StrictGetMethodPlugin()],
   interceptors: [
     onError((error) => {
-      console.error("[oRPC Server]", error);
+      console.error("[oRPC Server ~ src/routes/api/rpc.$.ts]", error);
     }),
   ],
 });

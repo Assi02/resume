@@ -14,7 +14,7 @@ export const getORPCClient = createIsomorphicFn()
     return createRouterClient(router, {
       interceptors: [
         onError((error) => {
-          console.error("[oRPC server]", error);
+          console.error("[oRPC Server ~ src/integrations/orpc/client.ts]", error);
         }),
       ],
       context: async () => {
@@ -41,7 +41,7 @@ export const getORPCClient = createIsomorphicFn()
       interceptors: [
         onError((error) => {
           if (error instanceof DOMException && error.name === "AbortError") return;
-          console.warn("[oRPC client]", error);
+          console.warn("[oRPC Client]", error);
         }),
       ],
     });
