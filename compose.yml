@@ -4,6 +4,8 @@ services:
   postgres:
     image: postgres:latest
     restart: unless-stopped
+    networks:
+      - internal
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
@@ -20,6 +22,8 @@ services:
   browserless:
     image: ghcr.io/browserless/chromium:latest
     restart: unless-stopped
+    networks:
+      - internal
     environment:
       - QUEUED=10
       - HEALTH=true
@@ -36,6 +40,8 @@ services:
   # chrome:
   #   image: chromedp/headless-shell:latest
   #   restart: unless-stopped
+  #   networks:
+  #     - internal
   #   ports:
   #     - "9222:9222"
 
@@ -43,6 +49,8 @@ services:
     image: chrislusf/seaweedfs:latest
     restart: unless-stopped
     command: server -s3 -filer -dir=/data -ip=0.0.0.0
+    networks:
+      - internal
     environment:
       - AWS_ACCESS_KEY_ID=seaweedfs
       - AWS_SECRET_ACCESS_KEY=seaweedfs
@@ -58,6 +66,8 @@ services:
   seaweedfs_create_bucket:
     image: quay.io/minio/mc:latest
     restart: on-failure
+    networks:
+      - internal
     entrypoint: >
       /bin/sh -c "
         sleep 5;
@@ -70,8 +80,13 @@ services:
         condition: service_healthy
 
   reactive_resume:
-    image: amruthpillai/reactive-resume:latest
+    # image: amruthpillai/reactive-resume:latest
     # image: ghcr.io/amruthpillai/reactive-resume:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - internal
     environment:
       # Server
       - TZ=Etc/UTC
@@ -113,3 +128,7 @@ volumes:
   postgres_data:
   seaweedfs_data:
   reactive_resume_data:
+
+networks:
+  internal:
+    driver: bridge

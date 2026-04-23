@@ -38,13 +38,13 @@
     "@ai-sdk/anthropic": "^3.0.71",
     "@ai-sdk/google": "^3.0.64",
     "@ai-sdk/openai": "^3.0.53",
-    "@aws-sdk/client-s3": "^3.1034.0",
+    "@aws-sdk/client-s3": "^3.1035.0",
     "@base-ui/react": "^1.4.1",
-    "@better-auth/api-key": "^1.6.7",
-    "@better-auth/drizzle-adapter": "^1.6.7",
+    "@better-auth/api-key": "^1.6.8",
+    "@better-auth/drizzle-adapter": "^1.6.8",
     "@better-auth/infra": "^0.2.5",
-    "@better-auth/oauth-provider": "^1.6.7",
-    "@better-auth/passkey": "^1.6.7",
+    "@better-auth/oauth-provider": "^1.6.8",
+    "@better-auth/passkey": "^1.6.8",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
@@ -80,7 +80,7 @@
     "ai": "^6.0.168",
     "ai-sdk-ollama": "^3.8.3",
     "bcrypt": "^6.0.0",
-    "better-auth": "^1.6.7",
+    "better-auth": "^1.6.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -140,7 +140,7 @@
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@typescript/native-preview": "7.0.0-dev.20260422.1",
+    "@typescript/native-preview": "7.0.0-dev.20260423.1",
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/coverage-v8": "^4.1.5",
     "babel-plugin-macros": "^3.1.0",
@@ -152,34 +152,13 @@
     "node-addon-api": "^8.7.0",
     "node-gyp": "^12.3.0",
     "npm-check-updates": "^21.0.3",
-    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^0.1.19",
     "vite-plugin-pwa": "^1.2.0",
     "vite-plus": "latest",
-    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    "vitest": "npm:@voidzero-dev/vite-plus-test@^0.1.19"
   },
-  "packageManager": "pnpm@10.33.1",
+  "packageManager": "pnpm@10.33.2",
   "pnpm": {
-    "overrides": {
-      "@isaacs/brace-expansion": "^5.0.1",
-      "@hono/node-server": "^1.19.14",
-      "ajv": "^8.18.0",
-      "basic-ftp": "^5.3.0",
-      "dompurify": "^3.4.1",
-      "effect": "^3.20.0",
-      "fast-xml-parser": "^5.3.8",
-      "hono": "^4.12.14",
-      "lodash": "^4.17.23",
-      "markdown-it": "^14.1.1",
-      "minimatch": "^10.2.3",
-      "qs": "^6.14.2",
-      "serialize-javascript": "^7.0.4"
-    },
-    "onlyBuiltDependencies": [
-      "bcrypt",
-      "esbuild",
-      "msw",
-      "prisma",
-      "sharp"
-    ]
+    "neverBuiltDependencies": []
   }
 }

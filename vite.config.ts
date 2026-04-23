@@ -1,4 +1,4 @@
-import type { PluginOption } from "vite-plus";
+import type { PluginOption } from "vite";
 import type { BuiltinReporters } from "vite-plus/test/reporters";
 
 import { lingui } from "@lingui/vite-plugin";
@@ -282,10 +282,6 @@ const config = defineConfig({
     port: 3000,
     strictPort: true,
     allowedHosts: true,
-    hmr: {
-      host: "localhost",
-      port: 3000,
-    },
   },
 });
 

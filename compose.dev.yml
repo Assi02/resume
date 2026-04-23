@@ -1,9 +1,40 @@
 name: reactive_resume
 
 services:
+  reactive_resume_app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: reactive_resume_app
+    restart: unless-stopped
+    networks:
+      - internal
+    env_file:
+      - ./.env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./:/app
+      - reactive_resume_app_data:/app/data
+      - reactive_resume_app_pnpm_store:/pnpm/store
+      - reactive_resume_app_node_modules:/app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      browserless:
+        condition: service_healthy
+      seaweedfs_create_bucket:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_healthy
+
   adminer:
     image: adminer:latest
     restart: unless-stopped
+    networks:
+      - internal
     ports:
       - "8080:8080"
     depends_on:
@@ -19,14 +50,14 @@ services:
   postgres:
     image: postgres:latest
     restart: unless-stopped
+    networks:
+      - internal
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
     volumes:
       - postgres_data:/var/lib/postgresql
-    ports:
-      - "5432:5432"
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
       start_period: 10s
@@ -37,13 +68,15 @@ services:
   browserless:
     image: ghcr.io/browserless/chromium:latest
     restart: unless-stopped
-    ports:
-      - "4000:3000"
+    networks:
+      - internal
     environment:
       - QUEUED=10
       - HEALTH=true
       - CONCURRENT=5
       - TOKEN=1234567890
+    ports:
+      - "4000:3000"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/pressure?token=1234567890"]
       interval: 10s
@@ -55,20 +88,20 @@ services:
   chrome:
     image: chromedp/headless-shell:latest
     restart: unless-stopped
-    ports:
-      - "9222:9222"
+    networks:
+      - internal
 
   seaweedfs:
     image: chrislusf/seaweedfs:latest
     restart: unless-stopped
+    networks:
+      - internal
     command: server -s3 -filer -dir=/data -ip=0.0.0.0
     environment:
       - AWS_ACCESS_KEY_ID=seaweedfs
       - AWS_SECRET_ACCESS_KEY=seaweedfs
     volumes:
       - seaweedfs_data:/data
-    ports:
-      - "8333:8333"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8888"]
       start_period: 10s
@@ -79,6 +112,8 @@ services:
   seaweedfs_create_bucket:
     image: quay.io/minio/mc:latest
     restart: on-failure
+    networks:
+      - internal
     entrypoint: >
       /bin/sh -c "
         until mc alias set seaweedfs http://seaweedfs:8333 seaweedfs seaweedfs; do
@@ -94,11 +129,10 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     restart: unless-stopped
+    networks:
+      - internal
     volumes:
       - mailpit_data:/data
-    ports:
-      - "1025:1025"
-      - "8025:8025"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8025/"]
       start_period: 10s
@@ -107,6 +141,13 @@ services:
       retries: 3
 
 volumes:
+  reactive_resume_app_data:
+  reactive_resume_app_pnpm_store:
+  reactive_resume_app_node_modules:
   mailpit_data:
   postgres_data:
   seaweedfs_data:
+
+networks:
+  internal:
+    driver: bridge
