@@ -1,4 +1,4 @@
-import type { PluginOption } from "vite";
+import type { PluginOption } from "vite-plus";
 import type { BuiltinReporters } from "vite-plus/test/reporters";
 
 import { lingui } from "@lingui/vite-plugin";
