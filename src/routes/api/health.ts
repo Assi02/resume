@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/integrations/drizzle/client";
-import { printerService } from "@/integrations/orpc/services/printer";
+import { printerService } from "@/integrations/orpc/services/printer-puppeteer";
 import { getStorageService } from "@/integrations/orpc/services/storage";
 
 const HEALTHCHECK_TIMEOUT_MS = 1_500;

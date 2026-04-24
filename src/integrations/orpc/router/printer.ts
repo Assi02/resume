@@ -1,7 +1,7 @@
 import z from "zod";
 
 import { protectedProcedure, publicProcedure } from "../context";
-import { printerService } from "../services/printer";
+import { printerService } from "../services/printer-puppeteer";
 import { resumeService } from "../services/resume";
 
 export const printerRouter = {

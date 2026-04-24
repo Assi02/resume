@@ -4,16 +4,16 @@ import { JSearchProvider } from "./jsearch";
 
 // --- Mock fetch globally ---
 
-const mockFetch = vi.fn();
+const mockFetch = vi.fn<(url: string, init?: RequestInit) => Promise<unknown>>();
 global.fetch = mockFetch as never;
 
 // --- Mock helpers ---
 
-function mockHeaders(limit?: number, remaining?: number) {
+function mockHeaders(limit?: number, remaining?: number): Headers {
   const headers: Record<string, string> = {};
   if (limit !== undefined) headers["x-ratelimit-requests-limit"] = String(limit);
   if (remaining !== undefined) headers["x-ratelimit-requests-remaining"] = String(remaining);
-  return { get: (key: string) => headers[key.toLowerCase()] ?? null };
+  return { get: (key: string) => headers[key.toLowerCase()] ?? null } as Headers;
 }
 
 function mockOkResponse(data: unknown, limit?: number, remaining?: number) {
@@ -132,13 +132,14 @@ describe("JSearchProvider", () => {
       });
 
       expect(mockFetch).toHaveBeenCalledOnce();
-      const callUrl = mockFetch.mock.calls[0][0];
-      expect(callUrl).toContain("query=engineer");
-      expect(callUrl).toContain("num_pages=2");
-      expect(callUrl).toContain("date_posted=week");
-      expect(callUrl).toContain("country=DE");
-      expect(callUrl).toContain("remote_jobs_only=true");
-      expect(callUrl).toContain("employment_types=FULLTIME");
+      const [callUrl] = mockFetch.mock.calls.at(0) ?? [];
+      expect(callUrl).toBeDefined();
+      expect(String(callUrl)).toContain("query=engineer");
+      expect(String(callUrl)).toContain("num_pages=2");
+      expect(String(callUrl)).toContain("date_posted=week");
+      expect(String(callUrl)).toContain("country=DE");
+      expect(String(callUrl)).toContain("remote_jobs_only=true");
+      expect(String(callUrl)).toContain("employment_types=FULLTIME");
     });
 
     it("should include correct headers", async () => {

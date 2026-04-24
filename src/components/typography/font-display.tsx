@@ -6,7 +6,7 @@ import { cn } from "@/utils/style";
 interface FontDisplayProps {
   name: string;
   url?: string;
-  type: "local" | "web";
+  type?: "local" | "web";
 }
 
 const loadedFonts = new Set<string>();

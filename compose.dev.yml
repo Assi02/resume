@@ -10,7 +10,7 @@ services:
     networks:
       - internal
     env_file:
-      - ./.env
+      - ./.env.docker
     environment:
       - NODE_ENV=development
     volumes:
@@ -23,12 +23,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      browserless:
+      mailpit:
+        condition: service_healthy
+      seaweedfs:
         condition: service_healthy
       seaweedfs_create_bucket:
         condition: service_completed_successfully
-      mailpit:
-        condition: service_healthy
 
   adminer:
     image: adminer:latest
@@ -52,6 +52,8 @@ services:
     restart: unless-stopped
     networks:
       - internal
+    ports:
+      - "5432:5432"
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
@@ -65,38 +67,14 @@ services:
       timeout: 10s
       retries: 3
 
-  browserless:
-    image: ghcr.io/browserless/chromium:latest
-    restart: unless-stopped
-    networks:
-      - internal
-    environment:
-      - QUEUED=10
-      - HEALTH=true
-      - CONCURRENT=5
-      - TOKEN=1234567890
-    ports:
-      - "4000:3000"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/pressure?token=1234567890"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
-  # As an alternative to browserless, you can also use a lightweight image like chromedp/headless-shell:latest
-  # See https://docs.rxresu.me/self-hosting/docker#alternative-printer-options for more information.
-  chrome:
-    image: chromedp/headless-shell:latest
-    restart: unless-stopped
-    networks:
-      - internal
-
   seaweedfs:
     image: chrislusf/seaweedfs:latest
     restart: unless-stopped
+    command: server -s3 -filer -dir=/data -ip=0.0.0.0
     networks:
       - internal
-    command: server -s3 -filer -dir=/data -ip=0.0.0.0
+    ports:
+      - "8333:8333"
     environment:
       - AWS_ACCESS_KEY_ID=seaweedfs
       - AWS_SECRET_ACCESS_KEY=seaweedfs
@@ -131,6 +109,9 @@ services:
     restart: unless-stopped
     networks:
       - internal
+    ports:
+      - "1025:1025"
+      - "8025:8025"
     volumes:
       - mailpit_data:/data
     healthcheck:
